@@ -14,7 +14,7 @@ Both the concrete `CaretakerService` and the abstract `CaretakerDecorator` have 
      public abstract class CaretakerDecorator {
         ...
 
-        public virtual Caretaker Create(Caretaker obj, int code) {
+        public virtual Caretaker Confirm(Caretaker obj, int code) {
             return srv.Confirm(obj, code);
         }
      }
