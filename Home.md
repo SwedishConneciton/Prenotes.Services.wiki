@@ -3,6 +3,32 @@ The Wiki is a work-in-progress so bare with us.  Thanks.
 #Design patterns#
 
 ##Decorator#
-Prenotes has a bunch of actions (i.e. services) that create, edit, find and delete things.  The things are code mapping to nodes in the database (i.e. our model).  Actions are pretty dumb.  As long as we provide parameters we could run any action without any checks.
+Prenotes has a bunch of actions (i.e. services) that create, edit, find and delete things.  The things are simple classes that map to nodes in the database (i.e. our model).  Actions are pretty dumb.  As long as we provide the right parameters anybody could run any action without any checks.  Before letting an action operate we might want to validate a parameter.  Each action accepts one or more things as parameters.  Without validation we might accidentally let a bad email slip into the database.  Emails are unique identifiers for users.  It is important that the email property is validated.  In fact, there are an unlimited number of before and after checks that we might want to perform.
 
+Rather than bake all of that logic into an action we want a solution that is flexible.  The [decorator pattern](https://en.wikipedia.org/wiki/Decorator_pattern) is one solution.  We wrap an action in an infinite number of decorators.  Each decorator implements the contract for the action (i.e. the interface).  For example, the `ICaretakerSerivce` is the interface for the `CaretakerService` action.  The interface declares all of the methods important for dealing with caretakers (i.e. legal guardians).  There is a `Confirm` method which accepts `Caretaker` object and a code as parameters then returns a `Caretaker` object.  The signature of the method is:
 
+     Caretaker Confirm (Caretaker c, int code) {...}
+
+Both the concrete `CaretakerService` and the abstract `CaretakerDecorator` have an implementation for the `Confirm` method.  The decorator's method will perform logic prior to calling the action's `Confirm` method.  It can even do stuff after the actions's method has returned:
+
+     public abstract class CaretakerDecorator {
+        ...
+
+        public virtual Caretaker Create(Caretaker obj, int code) {
+            return srv.Confirm(obj, code);
+        }
+     }
+
+The **srv** property is read-only and set by the decorator's constructor:
+
+     public abstract class CaretakerDecorator {
+        protected readonly ICaretakerService srv;
+
+        public CaretakerDecorator(ICaretakerService srv) {
+            this.srv = srv;
+        }
+
+        ...
+     }
+
+The decorator wraps the underlying action or can wrap another decorator.  This way we can first stack a decorator over the action then keep stacking decorators over decorators adding functionality.  Remember that the decorator implements the `ICaretakerService` contract.  The last decorator just any other decorator in the Russian doll of decorator around an action is still implementing the contract of the action.
