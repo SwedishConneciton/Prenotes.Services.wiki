@@ -90,4 +90,4 @@ We have defined an [extension](https://msdn.microsoft.com/en-us//library/bb38397
          }
      }
 
-The sole purpose of the extension method **MaybeExplode** is to make the validation code more readable.  Plus exploding (i.e. throwing a custom exception) is code that will be common for any validation failure from Fluent.
+The sole purpose of the extension method **MaybeExplode** is to make the validation code more readable.  Plus exploding (i.e. throwing a custom exception) is code that will be common for any validation failure from Fluent.  The **MaybeExplode** is located in the `Utils` class since it is a common resource.  Extension methods are always declared static.  They are associated with the parameter prefixed with **this** keyword.  By convention that parameter is the first parameter.
