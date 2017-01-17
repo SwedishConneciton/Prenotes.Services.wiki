@@ -78,7 +78,7 @@ The **RuleFor** method picks a property from the type of objects we want to vali
           return base.Confirm(obj, code);    
       }
 
-The code snippet above is from the `CaretakerValidator`.  Instances of the `CaretakerValidator` have in their internal state a **CaretakerRules** property that was made automatically in the property definition.  We pass the incoming `Caretaker`object (i.e. **obj**) to the **Validate** method on the `CaretakerRules`.  The result is a `ValidationResult` from Fluent.  It tells us if validation was successful and it not what when wrong.  But where does **MaybeExplode** come from?  It is tacked on after **Validate**.  This kind of chaining in C# is normal.  When you read the code snippet the `CaretakerRules.Validate(obj)` stands for a `ValidationResult` object since that is the result:
+The code snippet above is from the `CaretakerValidator`.  Instances of the `CaretakerValidator` have in their internal state a **CaretakerRules** property that was made automatically in the property definition.  We pass the incoming `Caretaker`object (i.e. **obj**) to the **Validate** method in the `CaretakerRules` class.  The result is a `ValidationResult` from Fluent.  It tells us if validation was successful and it not what when wrong.  But where does **MaybeExplode** come from?  It is tacked on after **Validate**.  This kind of chaining in C# is normal.  When you read the code snippet the `CaretakerRules.Validate(obj)` stands for a `ValidationResult` object since that is the result:
 
      CaretakerRules.Validate(obj) === ValidationResult
 
