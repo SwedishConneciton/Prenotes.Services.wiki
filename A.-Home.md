@@ -1,5 +1,15 @@
 The Wiki is a work-in-progress so bare with us.  Thanks.
 
+#5000 feet#
+From a bird's-eye view the structure of this repository is twofold.  First there is the division between the code under `src/Prenotes.Services` and what tests the code under `test/Prenotes.Services.Test`.  These are two separate C# projects with the test project linking in the source project through a file reference (i.e. see the `Prenotes.Serivces.Test.csproj` file).  The layout in the source project is mirrored by the test project:
+
+     /Actions
+     /Stores
+     /Things
+     (Other maps that are decorator which we have written about a little far down)
+
+The flow is that **things** are simple (but [immutable](https://en.wikipedia.org/wiki/Immutable_object)) classes that form the basis of our data model.  **Actions** (synonymous with services) define how we interact with things.  **Stores** are pure functions that are used by **actions** (and decorators) to grab and store **things** in our database.
+
 #Design patterns#
 There are just 2 patterns that have pushed the design of `Prenotes.Services` into a certain direction.  Below we cover the **decorator** and **builder** patterns.
 
