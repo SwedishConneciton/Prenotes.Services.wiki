@@ -8,7 +8,7 @@ From a bird's-eye view the structure of this repository is twofold.  First there
      /Things
      (Other maps that are decorator which we have written about a little far down)
 
-The flow is that **[things](https://github.com/SwedishConneciton/Prenotes.Services/wiki/B.-Things)** are simple (but [immutable](https://en.wikipedia.org/wiki/Immutable_object)) classes that form the basis of our data model.  **[Actions](https://github.com/SwedishConneciton/Prenotes.Services/wiki/C.-Things)** (synonymous with services) define how we interact with things.  **[Stores](https://github.com/SwedishConneciton/Prenotes.Services/wiki/D.-Stores)** are pure functions that are used by **actions** (and decorators) to grab and store **things** in our database.
+The flow is that **[things](https://github.com/SwedishConneciton/Prenotes.Services/wiki/B.-Things)** are simple (but [immutable](https://en.wikipedia.org/wiki/Immutable_object)) classes that form the basis of our data model.  **[Actions](https://github.com/SwedishConneciton/Prenotes.Services/wiki/D.-Actions)** (synonymous with services) define how we interact with things.  **[Stores](https://github.com/SwedishConneciton/Prenotes.Services/wiki/C.-Stores)** are pure functions that are used by **actions** (and decorators) to grab and store **things** in our database.
 
 #Design patterns#
 There are just 2 patterns that have pushed the design of `Prenotes.Services` into a certain direction.  Below we cover the **decorator** and **builder** patterns.
