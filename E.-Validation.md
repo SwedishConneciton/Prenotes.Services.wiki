@@ -1,4 +1,4 @@
-Validation is a set of rules that objects must fulfill before being handed off to the underlying service.  Validation rules are added as decorators (see [Design Patterns](https://github.com/SwedishConneciton/Prenotes.Services/wiki/A.-Home) in Prenotes).
+Validation is a set of rules that objects must fulfill before being handed off to the underlying service.  Validation rules are added as decorators (see [Design Patterns](https://github.com/SwedishConneciton/Prenotes.Services/wiki) in Prenotes).
 
 #Boilerplate#
 The decorator for validation was the first decorator written.  We are going through the boilerplate for decorators in general here.  This section looks at validation for caretakers but the ideas can be copied to any actions.
