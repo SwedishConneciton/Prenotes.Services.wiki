@@ -36,3 +36,19 @@ The decorator wraps the underlying action or can wrap another decorator.  This w
 Decorators are fairly straightforward.  The downside is the amount of [boiler plate](https://en.wikipedia.org/wiki/Boilerplate_code).  Also, somebody has to stack the decorators on our service and possibly configure individual decorators.  This is where the builder pattern comes into play.
 
 ##Builder pattern##
+The [builder pattern](https://en.wikipedia.org/wiki/Builder_pattern) will help automatically piece together a service and stuff it inside a bunch of decorators.  A builder hides the construction of an object.  The `ServiceBuilder` class is static.  It builds our services.  For example, the `CaretakerService` could be constructed like:
+
+     public static ICaretakerService CaretakerService(string url, string user, string password) {
+
+          var driver = GraphDatabase.Driver(
+              url, 
+              AuthTokens.Basic(user, password)
+          );
+
+          // Just one validator
+          return new CaretakerValidator(
+              new CaretakerService(driver)
+          );
+     }
+
+We accept configuration information like how to access the database and fire back an interface.  Since our decorators adhere to the service's interface their involvement is transparent.  Obviously, the example above is contrived.  We will have more configuration information and more decorators. 
