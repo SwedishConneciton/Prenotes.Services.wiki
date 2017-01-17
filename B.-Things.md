@@ -1,0 +1,1 @@
+Under construction but will cover the database (Neo4j), immutable objects and basic stuff about classes, interfaces plus properties in C#.
