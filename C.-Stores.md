@@ -1,0 +1,1 @@
+Under construction but will cover pure functions in C# and more about using Cypher (Neo4j).
