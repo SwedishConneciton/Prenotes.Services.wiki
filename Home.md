@@ -34,7 +34,7 @@ The **srv** property holding the service (action) is read-only and set by the de
 
 The decorator wraps the underlying action or can wrap another decorator.  This way we can first stack a decorator over the action then keep stacking decorators over decorators adding functionality.  Remember that the decorator implements the `ICaretakerService` contract.  The last decorator just any other decorator in the Russian doll of decorator around an action is still implementing the contract of the action.
 
-Decorators are fairly straightforward.  The downside is the amount of [boiler plate](https://en.wikipedia.org/wiki/Boilerplate_code).  Also, somebody has to stack the decorators on our service and possibly configure individual decorators.  This is where the builder pattern comes into play.
+Decorators are fairly straightforward (e.g. [Validation](https://github.com/SwedishConneciton/Prenotes.Services/wiki/Validation)).  The downside is the amount of [boiler plate](https://en.wikipedia.org/wiki/Boilerplate_code).  Also, somebody has to stack the decorators on our service and possibly configure individual decorators.  This is where the builder pattern comes into play.
 
 ##Builder pattern##
 The [builder pattern](https://en.wikipedia.org/wiki/Builder_pattern) will help automatically piece together a service and stuff it inside a bunch of decorators.  A builder hides the construction of an object.  The `ServiceBuilder` class is static.  It builds our services.  For example, the `CaretakerService` could be constructed like:
