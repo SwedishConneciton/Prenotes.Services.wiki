@@ -1,6 +1,7 @@
 The Wiki is a work-in-progress so bare with us.  Thanks.
 
 #Design patterns#
+There are just 2 patterns that have pushed the design of `Prenotes.Services` into a certain direction.  Below we cover the **decorator** and **builder** patterns.
 
 ##Decorator#
 Prenotes has a bunch of actions (i.e. services) that create, edit, find and delete things.  The things are simple classes that map to nodes in the database (i.e. our model).  Actions are pretty dumb.  As long as we provide the right parameters anybody could run any action without any checks.  Before letting an action operate we might want to validate a parameter.  Each action accepts one or more things as parameters.  Without validation we might accidentally let a bad email slip into the database.  Emails are unique identifiers for users.  It is important that the email property is validated.  In fact, there are an unlimited number of before and after checks that we might want to perform.
