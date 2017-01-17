@@ -89,3 +89,5 @@ We have defined an [extension](https://msdn.microsoft.com/en-us//library/bb38397
              throw new ValidationException(results.Errors.First().ErrorMessage);
          }
      }
+
+The sole purpose of the extension method **MaybeExplode** is to make the validation code more readable.  Plus exploding (i.e. throwing a custom exception) is code that will be common for any validation failure from Fluent.
