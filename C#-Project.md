@@ -1,0 +1,1 @@
+Under construction but will have information on the C# language, Asp Net Core and working with the dotnet toolchain.
