@@ -64,4 +64,28 @@ The `CaretakerRules` extends the `AbstractValidator` by specificering what concr
 
      public class CaretakerRules : AbstractValidator<Caretaker> {...}
 
-Notice the **Caretaker** type between the **<** and **>** brackets?  `AbstractValidator` is defined to deal with any type (thanks to [generics](https://msdn.microsoft.com/en-us/library/sz6zd40f.aspx)) but excepts that a concrete extension (i.e. `CaretakerRules`) must use a specific type (i.e. `Caretaker`).  Why?  The reason is that the **RuleFor** knows that the selection function passed operates on `Caretaker`. 
+Notice the **Caretaker** type between the **<** and **>** brackets?  `AbstractValidator` is defined to deal with any type (thanks to [generics](https://msdn.microsoft.com/en-us/library/sz6zd40f.aspx)) but excepts that a concrete extension (i.e. `CaretakerRules`) must use a specific type (i.e. `Caretaker`).  Why?  The reason is that the **RuleFor** knows that the selection function passed operates on `Caretaker`.
+
+The **RuleFor** method picks a property from the type of objects we want to validate.  It passes that property on to other helper methods like **NotEmpty** which makes sure that the value of the property is not null or blank.  Should the value of property not fulfill the expectations of these helper methods then deviations are logged in the `ValidationResults` generated from calling the `Validate` method on an object:
+
+     public override Caretaker Confirm(Caretaker obj, string code) {
+          CaretakerRules
+              .Validate(obj)  // HERE!  A ValidationResults is returned
+              .MaybeExplode();
+
+          // More Rules
+
+          return base.Confirm(obj, code);    
+      }
+
+The code snippet above is from the `CaretakerValidator`.  Instances of the `CaretakerValidator` have in their internal state a **CaretakerRules** property that was made automatically in the property definition.  We pass the incoming `Caretaker`object (i.e. **obj**) to the **Validate** method on the `CaretakerRules`.  The result is a `ValidationResult` from Fluent.  It tells us if validation was successful and it not what when wrong.  But where does **MaybeExplode** come from?  It is tacked on after **Validate**.  This kind of chaining in C# is normal.  When you read the code snippet the `CaretakerRules.Validate(obj)` stands for a `ValidationResult` object since that is the result:
+
+     CaretakerRules.Validate(obj) === ValidationResult
+
+We have defined an [extension](https://msdn.microsoft.com/en-us//library/bb383977.aspx) method on `ValidationResult` called **MaybeExplode** in the `Utils.cs` static class.  The **MaybeExplode** doesn't do anything if the object in question is valid.  But if validation hasn't succeeded then we cast our own `ValidationException` with the first problem identified:
+
+     public static void MaybeExplode (this ValidationResult results) {
+         if (!results.IsValid) {
+             throw new ValidationException(results.Errors.First().ErrorMessage);
+         }
+     }
