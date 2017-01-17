@@ -64,7 +64,7 @@ The `CaretakerRules` extends the `AbstractValidator` by specificering what concr
 
      public class CaretakerRules : AbstractValidator<Caretaker> {...}
 
-Notice the **Caretaker** type between the **<** and **>** brackets?  `AbstractValidator` is defined to deal with any type (thanks to [generics](https://msdn.microsoft.com/en-us/library/sz6zd40f.aspx)) but excepts that a concrete extension (i.e. `CaretakerRules`) must use a specific type (i.e. `Caretaker`).  Why?  The reason is that the **RuleFor** knows that the selection function passed operates on `Caretaker`.
+Notice the **Caretaker** type between the **<** and **>** brackets?  `AbstractValidator` is defined to deal with any type (thanks to [generics](https://msdn.microsoft.com/en-us/library/sz6zd40f.aspx)) but excepts that a concrete extension (i.e. `CaretakerRules`) must use a specific type (i.e. `Caretaker`).  Why?  The reason is that then the **RuleFor** knows that the selection function passed operates on `Caretaker`.
 
 The **RuleFor** method picks a property from the type of objects we want to validate.  It passes that property on to other helper methods like **NotEmpty** which makes sure that the value of the property is not null or blank.  Should the value of property not fulfill the expectations of these helper methods then deviations are logged in the `ValidationResults` generated from calling the `Validate` method on an object:
 
