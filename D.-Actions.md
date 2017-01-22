@@ -14,3 +14,9 @@ Daycare staff are represented as employees in Prenotes.  They are also users jus
 
 ##Kids##
 Only an employee of the daycare can register or take away a child.  The child just like users will need a name which is treated as unique.  To differentiate between children with the name a **nickname** must be assigned.
+
+#Administrator#
+An administrator derives from an employee.  It has special privileges to handshake employees, retract employees, create a guest employee per daycare and can grant administration rights to an employee.  Any employee granted administration rights can act like an administrator except like can not pass on grants.  An administrator can be active at one or more daycare sites.
+
+#Super#
+Every instance of Prenotes has one or more super users.  A super user will create or retract daycare sites.  When a daycare is created at least on administrator has to be associated with the site.  There is a special function to send out a confirmation to super users which is meant to be done at start up or restart.
