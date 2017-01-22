@@ -1,4 +1,4 @@
-The Wiki is a work-in-progress so bare with us.  Thanks.
+The Wiki is a work-in-progress so bare with us.  The audience we are targeting is high school students in their final year or at least with a term of programming.
 
 #5000 feet#
 From a bird's-eye view the structure of this repository is twofold.  First there is the division between the code under `src/Prenotes.Services` and what tests the code under `test/Prenotes.Services.Test`.  These are two separate [C# projects](https://github.com/SwedishConneciton/Prenotes.Services/wiki/A.-C%23-Project) with the test project linking in the source project through a file reference (i.e. see the `Prenotes.Serivces.Test.csproj` file).  The layout in the source project is mirrored by the test project:
