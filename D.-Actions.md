@@ -22,7 +22,7 @@ An employee can list the other employees at their daycare.
 An administrator derives from an employee.  It has special privileges to handshake employees, retract employees, create a guest employee per daycare and can grant administration rights to an employee.  Any employee granted administration rights can act like an administrator except like can not pass on grants.  An administrator can be active at one or more daycare sites.  Administrators may stream notifications for all children registered to daycare sites they administrate.  Administrators may hide notifications that are offensive or inappropriate.
 
 #Super#
-Every instance of Prenotes has one or more super users.  A super user will create or retract daycare sites.  When a daycare is created at least on administrator has to be associated with the site.  There is a special function to send out a confirmation to super users which is meant to be done at start up or restart.  Super users may stream all notifications from any daycare site.
+Every instance of Prenotes has one or more super users.  A super user will create or retract daycare sites.  Each daycare has at least one administrator.  There is a special function to send out confirmation emails to super users which is ought to be done at start up or restart of Prenotes.  Super users may stream all notifications from any daycare site.  A super user can see which administrators belong to a daycare.
 
 #Startup#
 **To do**.
