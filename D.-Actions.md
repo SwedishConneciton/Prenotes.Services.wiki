@@ -20,3 +20,6 @@ An administrator derives from an employee.  It has special privileges to handsha
 
 #Super#
 Every instance of Prenotes has one or more super users.  A super user will create or retract daycare sites.  When a daycare is created at least on administrator has to be associated with the site.  There is a special function to send out a confirmation to super users which is meant to be done at start up or restart.  Super users may stream all notifications from any daycare site.
+
+#Startup#
+**To do**.
