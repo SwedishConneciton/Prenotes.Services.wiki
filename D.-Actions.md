@@ -10,22 +10,28 @@ Daycare staff receive the email address of a caretaker and tie the address to on
 The connection between caretakers and children is handled by staff.  Caretakers must request outside of Prenotes the association or disassociation to children.  A caretaker list their children from their profile.
 
 ##Streaming##
-Prenotes streams notifications to the end-user.  There is no search function.  The idea is that notifications surface in an infinite scroll by order of creation time in descending order (i.e. the newest first).  The ability to search might be added later.  Prenotes acts like a fire hose giving the user the latest notifications upfront.  A caretaker can create a notification by providing a message and the children related to the message.  At least one child has to be related to a notification.  Caretakers can retract a message they have created.  This doesn't delete the message rather excludes it from being streamed.  Caretakers can also reply to notifications streamed to them.
+Prenotes streams notifications to the end-user.  There is no search function.  The idea is that notifications surface in an infinite scroll by order of creation time in descending order (i.e. the newest first).  The ability to search might be added later.  Prenotes acts like a fire hose giving the user the latest notifications upfront.  Only notifications that target children associated to a caretaker are visible to the caretaker.  A caretaker can create a notification by providing a message and the children targeted by the message.  At least one child has to be related to a notification.  Caretakers can retract a message they have created if the notification has not been read or does not have a response.  Retraction does not delete the message rather excludes it from streaming.  Caretakers can also reply to notifications targeting them.  Caretakers can mark notifications as read.
 
 #Employee#
-Daycare staff are represented as employees in Prenotes.  They are also users just like caretakers.  The confirmation and streaming services allotted to caretakers are the same for employees.  The administrator of the daycare or super user will issue a confirmation email to employees.  The administrator for a daycare has special privileges.  They can confirm and detach employees from the daycare.  They also are only ones whom may create a guest employee to be used by substitutes or temporary staff.  Employees may stream notifications for all children registered to the daycare.  An employee may mark notifications created by caretakers as offensive or inappropriate.
+Daycare staff are represented as employees in Prenotes.  They are also users just like caretakers.  The confirmation process and streaming services allotted to caretakers are the same for employees.  Only an administrator of a daycare can reassign an account to another email and issue confirmation codes for employees.
+
+##Streaming##
+Employees can see all notifications targeting children registered at a daycare.  An employee may retract a notification they have created regardless if it has been read or has responses.  The retraction of a notification will cascade to any responses.  Employees can mark notifications as offensive or inappropriate. 
 
 ##Kids##
-Only an employee of the daycare can register or take away a child.  The child just like users will need a name which is treated as unique.  To differentiate between children with the name a **nickname** must be assigned.
+Only an employee of the daycare can register or deregister a child.  The child just like users will need a name which is treated as unique.  To differentiate between children with the same name a **nickname** must be assigned.  An employee is able to list every child at their daycare.
 
 ##Others##
-An employee can list the other employees at their daycare.
+An employee can list the other employees at their daycare plus see which ones are administrators and which are guests.
 
 #Administrator#
-An administrator derives from an employee.  It has special privileges to handshake employees, retract employees, create a guest employee per daycare and can grant administration rights to an employee.  Any employee granted administration rights can act like an administrator except like can not pass on grants.  An administrator can be active at one or more daycare sites.  Administrators may stream notifications for all children registered to daycare sites they administrate.  Administrators may hide notifications that are offensive or inappropriate.
+An administrator derives from an employee.  It has special privileges to handshake employees, retract employees and create a guest employee.  An administrator can be active at one or more daycare sites.  Administrators may stream notifications for all children registered to daycare sites they administrate.  Administrators may mark plus block notifications that are offensive or inappropriate.  Blocking a notification detaches it and any responses from streaming.
+
+#Guest#
+Only one guest account may exist per daycare.  It is to be used by temporary staff or substitutes.  A guest may only read and create notifications.  The guest account is only accessible onsite.
 
 #Super#
-Every instance of Prenotes has one or more super users.  A super user will create or retract daycare sites.  Each daycare has at least one administrator.  There is a special function to send out confirmation emails to super users which is ought to be done at start up or restart of Prenotes.  Super users may stream all notifications from any daycare site.  A super user can see which administrators belong to a daycare.
+Every instance of Prenotes has one or more super users.  A super user can create or retract daycare sites.  Each daycare has at least one administrator.  There is a special function to send out confirmation emails to super users which ought to be done at start up or when Prenotes is restarted.  Super users may only read notifications but has access to all notifications.  A super user can see which administrators belong to a daycare.
 
 #Startup#
 **To do**.
